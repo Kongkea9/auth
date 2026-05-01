@@ -1,10 +1,11 @@
 "use server";
 import { headers } from "next/headers";
-// import { auth } from "../auth";
 import { redirect } from "next/navigation";
-import { auth } from "../lib/auth";
+import { auth } from "../auth";
 
-export const signInSocial = async (provider: "github" | "google") => {
+export const signInSocial = async (
+  provider: "github" | "google" | "facebook",
+) => {
   const { url } = await auth.api.signInSocial({
     body: {
       provider,
@@ -18,6 +19,9 @@ export const signInSocial = async (provider: "github" | "google") => {
 };
 
 export const signOut = async () => {
-  const result = await auth.api.signOut({ headers: await headers() });
-  return result;
+  await auth.api.signOut({
+    headers: await headers(),
+  });
+
+  redirect("/login");
 };

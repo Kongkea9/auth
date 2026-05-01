@@ -17,7 +17,6 @@ export async function POST(req: NextRequest) {
 
     const data = await res.json();
 
-    // Set token to cookie http only
     const cookieStore = await cookies();
     cookieStore.set("better-auth.session_data", data.access_token, {
       httpOnly: true,
